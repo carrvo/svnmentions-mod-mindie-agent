@@ -1,6 +1,7 @@
 <?php
 $supported_types = array('url', 'text');
 $supported_names = array('me', 'url', '\w+');
+$expected_token_field = array('oauth_token');
 function cmpLoginField($a, $b) {
     # deal with type="" priorities
     if ($a['type'] !== $b['type']) {
@@ -29,6 +30,19 @@ function cmpLoginField($a, $b) {
     # finally refuse to decide
     return 0;
 }
+function findAccessToken($auth) {
+    foreach ($expected_token_field as $field) {
+        if (isset($auth[$field])) {
+            if (isset($auth[$field]['value'])) {
+                return $auth[$field]['value'];
+            }
+            else {
+                return $auth[$field];
+            }
+        }
+    }
+    return NULL;
+}
 $type_regex = 'type="(?<type>' . implode('|', $supported_types) . ')"'
 $name_regex = 'name="(?<name>' . implode('|', $supported_names) . ')"'
 $num_matches = preg_match_all("/<input .*($type_regex.*$name_regex|$name_regex.*$type_regex)/", $body, $input_tags, PREG_SET_ORDER);
@@ -37,7 +51,7 @@ $login_field = $input_tags[0]; // assume first sorted is the correct one...
 $idp_request = login($url, $login_field);
 $idp_request = followRedirectsToApp($idp_request);
 $auth = authenticate($idp_request);
-$access_token = $auth['oauth_token']['value'];
+$access_token = findAccessToken($auth);
 if ($access_token !== NULL && $access_token !== '') {
     curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BEARER);
     curl_setopt($curl, CURLOPT_XOAUTH2_BEARER, $access_token);
