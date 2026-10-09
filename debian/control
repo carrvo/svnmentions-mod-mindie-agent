@@ -8,26 +8,16 @@ Homepage: https://github.com/carrvo/svnmentions-mod-mindie-agent
 Vcs-Browser: https://github.com/carrvo/svnmentions-mod-mindie-agent
 Vcs-Git: https://github.com/carrvo/svnmentions-mod-mindie-agent
 
-Source: svnmentions-hook-mod-mindie-agent
-Maintainer: carrvo <carrvo@gmail.com>
-Section: web
-Priority: optional
-Standards-Version: 4.6.2
-Build-Depends: debhelper-compat (= 13)
-Homepage: https://github.com/carrvo/svnmentions-hook-mod-mindie-agent
-Vcs-Browser: https://github.com/carrvo/svnmentions-hook-mod-mindie-agent
-Vcs-Git: https://github.com/carrvo/svnmentions-hook-mod-mindie-agent
-
 Package: svnmentions-mod-mindie-agent
 Architecture: all
 Depends: ${misc:Depends}, php, svnmentions, mindie-agent
 Homepage: https://github.com/carrvo/svnmentions-mod-mindie-agent
-Description: An authentication module for SVNmentions
+Description: Authentication module for SVNmentions
  to provide the Bearer scheme through MIndie-Agent.
 
 Package: svnmentions-hook-mod-mindie-agent
 Architecture: all
 Depends: ${misc:Depends}, php, svnmentions-hook, mindie-agent
 Homepage: https://github.com/carrvo/svnmentions-hook-mod-mindie-agent
-Description: An authentication module for SVNmentions-hook
+Description: Authentication module for SVNmentions-hook
  to provide the Bearer scheme through MIndie-Agent.
