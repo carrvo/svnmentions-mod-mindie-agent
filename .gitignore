@@ -1,0 +1,10 @@
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/svnmentions*-mod-mindie-agent.debhelper.log
+debian/svnmentions*-mod-mindie-agent.*.debhelper
+debian/svnmentions*-mod-mindie-agent.substvars
+debian/svnmentions*-mod-mindie-agent/
+package/
+
+
