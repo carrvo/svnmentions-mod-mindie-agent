@@ -1,15 +1,24 @@
 <?php
+$supported_types = array('url', 'text');
+$supported_names = array('me', 'url', '\w+');
 function cmpLoginField($a, $b) {
-    # prioritize type="url"
+    # deal with type="" priorities
     if ($a['type'] !== $b['type']) {
-        return $a['type'] === 'url' ? -1 : +1;
+        foreach ($supported_types as $known) {
+            if ($a['type'] === $known) {
+                return -1;
+            }
+            if ($b['type'] === $known) {
+                return +1;
+            }
+        }
     }
     # check if same name! this should never be the case according to the spec
     if ($a['name'] !== $b['name']) {
         return 0;
     }
     # then deal with name="" priorities
-    foreach (array('me', 'url') as $known) {
+    foreach ($supported_names as $known) {
         if ($a['name'] === $known) {
             return -1;
         }
@@ -20,7 +29,9 @@ function cmpLoginField($a, $b) {
     # finally refuse to decide
     return 0;
 }
-$num_matches = preg_match_all('/<input .*(type="(?<type>url|text)".*name="(?<name>\w+)"|name="(?<name>\w+)".*type="(?<type>url|text)")/', $body, $input_tags, PREG_SET_ORDER);
+$type_regex = 'type="(?<type>' . implode('|', $supported_types) . ')"'
+$name_regex = 'name="(?<name>' . implode('|', $supported_names) . ')"'
+$num_matches = preg_match_all("/<input .*($type_regex.*$name_regex|$name_regex.*$type_regex)/", $body, $input_tags, PREG_SET_ORDER);
 usort($input_tags, "cmpLoginField");
 $login_field = $input_tags[0]; // assume first sorted is the correct one...
 $idp_request = login($url, $login_field);
