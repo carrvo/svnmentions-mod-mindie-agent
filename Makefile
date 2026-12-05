@@ -21,7 +21,6 @@ debian-package:
 
 debsign:
 	cd package && debsign svnmentions-mod-mindie-agent_$(version)_amd64.changes
-	cd package && debsign svnmentions-hook-mod-mindie-agent_$(version)_amd64.changes
 
 dupload:
 	cd package && dupload --to debian-mentors
