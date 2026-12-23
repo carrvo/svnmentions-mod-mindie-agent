@@ -102,6 +102,7 @@ try {
     $auth = authenticate($idp_request);
     $access_token = findAccessToken($auth);
     if ($access_token !== NULL && $access_token !== '') {
+        curl_setopt($curl, CURLOPT_USERAGENT, getenv('MIndieAgentAgent'));
         curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BEARER);
         curl_setopt($curl, CURLOPT_XOAUTH2_BEARER, $access_token);
         curl_setopt($curl, CURLOPT_COOKIE, "oauth_token=$access_token");
