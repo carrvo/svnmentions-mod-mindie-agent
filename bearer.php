@@ -44,48 +44,52 @@ echo "[SVNmentions+MIndie-Agent]   HTTPS=" . getenv('HTTPS') . "\n"; // to be lo
 $supported_types = array('url', 'text');
 $supported_names = array('me', 'url', '\w+');
 $expected_token_field = array('oauth_token');
-function cmpLoginField($a, $b) {
-    global $supported_types, $supported_names;
-    # deal with type="" priorities
-    if ($a['type'] !== $b['type']) {
-        foreach ($supported_types as $known) {
-            if ($a['type'] === $known) {
+if (!function_exists('cmpLoginField')) {
+    function cmpLoginField($a, $b) {
+        global $supported_types, $supported_names;
+        # deal with type="" priorities
+        if ($a['type'] !== $b['type']) {
+            foreach ($supported_types as $known) {
+                if ($a['type'] === $known) {
+                    return -1;
+                }
+                if ($b['type'] === $known) {
+                    return +1;
+                }
+            }
+        }
+        # check if same name! this should never be the case according to the spec
+        if ($a['name'] !== $b['name']) {
+            return 0;
+        }
+        # then deal with name="" priorities
+        foreach ($supported_names as $known) {
+            if ($a['name'] === $known) {
                 return -1;
             }
-            if ($b['type'] === $known) {
+            if ($b['name'] === $known) {
                 return +1;
             }
         }
-    }
-    # check if same name! this should never be the case according to the spec
-    if ($a['name'] !== $b['name']) {
+        # finally refuse to decide
         return 0;
     }
-    # then deal with name="" priorities
-    foreach ($supported_names as $known) {
-        if ($a['name'] === $known) {
-            return -1;
-        }
-        if ($b['name'] === $known) {
-            return +1;
-        }
-    }
-    # finally refuse to decide
-    return 0;
 }
-function findAccessToken($auth) {
-    global $expected_token_field;
-    foreach ($expected_token_field as $field) {
-        if (isset($auth[$field])) {
-            if (isset($auth[$field]['value'])) {
-                return $auth[$field]['value'];
-            }
-            else {
-                return $auth[$field];
+if (!function_exists('findAccessToken')) {
+    function findAccessToken($auth) {
+        global $expected_token_field;
+        foreach ($expected_token_field as $field) {
+            if (isset($auth[$field])) {
+                if (isset($auth[$field]['value'])) {
+                    return $auth[$field]['value'];
+                }
+                else {
+                    return $auth[$field];
+                }
             }
         }
+        return NULL;
     }
-    return NULL;
 }
 require_once '/usr/src/mindie-agent/agent.php';
 try {
