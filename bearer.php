@@ -1,4 +1,5 @@
 <?php
+global $supported_types, $supported_names, $expected_token_field;
 if (getenv('SELFAUTH_SQLITE_PATH') === FALSE) {
     echo "[SVNmentions+MIndie-Agent] missing environment SELFAUTH_SQLITE_PATH\n"; // to be logged
     return FALSE;
